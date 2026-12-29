@@ -1,0 +1,229 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+.input,
+.select {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  padding: 0 12px;
+  font-size: 0.94rem;
+  font-family: inherit;
+}
+
+.input:focus,
+.select:focus {
+  outline: 2px solid var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.splitHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.splitLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.textLink {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-brand-text);
+  text-decoration: underline;
+}
+
+.chipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.memberChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.memberChipActive {
+  border-color: var(--color-brand-border);
+  background-color: var(--color-brand-soft);
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.preview {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cancelButton {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.submitButton {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background-color: var(--color-brand);
+  color: var(--color-text-on-brand);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.deleteButton {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--color-danger-border);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.modeToggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+}
+
+.modeButton {
+  border: none;
+  background: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.modeButtonActive {
+  background-color: var(--color-surface);
+  color: var(--color-brand-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.exactList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exactRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.exactInputWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+}
+
+.exactPrefix {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.exactInput {
+  width: 72px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 700;
+  text-align: right;
+  padding: 0;
+}
+
+.exactInput:focus {
+  outline: none;
+}
+
+.previewWarn {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.previewOk {
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand-text);
+}

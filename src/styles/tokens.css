@@ -1,0 +1,71 @@
+:root {
+  /* Brand */
+  --color-brand: #32e200;
+  --color-brand-strong: #27c400;
+  --color-brand-border: #32dc00;
+  --color-brand-soft: #eefce7;
+  --color-brand-text: #22b300;
+  --color-text-on-brand: #0a1705;
+
+  /* Light theme surfaces */
+  --color-bg: #f6f7f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f3f5;
+  --color-surface-icon: #f3f5f6;
+  --color-border: #e4e7ea;
+  --color-divider: #eceff1;
+  --color-shadow: 0 2px 10px rgba(17, 19, 18, 0.04);
+  --color-backdrop: rgba(15, 20, 18, 0.32);
+
+  /* Text */
+  --color-text-primary: #101312;
+  --color-text-secondary: #5a6368;
+  --color-text-muted: #6e777d;
+
+  /* Danger */
+  --color-danger: #d94a4a;
+  --color-danger-bg: #fff0f0;
+  --color-danger-border: #f8d2d2;
+
+  /* Category accents */
+  --accent-hotel: #9b6ef3;
+  --accent-breakfast: #f2c938;
+  --accent-movie: #e86c88;
+  --accent-travel: #2ce000;
+  --accent-restaurant: #f27b30;
+
+  /* Layout */
+  --app-max-width: 480px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 24px;
+
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-theme='dark'] {
+  --color-brand: #32f000;
+  --color-brand-strong: #27cc00;
+  --color-brand-border: #32e600;
+  --color-brand-soft: #10240b;
+  --color-brand-text: #38f206;
+  --color-text-on-brand: #071204;
+
+  --color-bg: #0b0d0e;
+  --color-surface: #171b1e;
+  --color-surface-subtle: #202529;
+  --color-surface-icon: #24292e;
+  --color-border: #2b3136;
+  --color-divider: #262c31;
+  --color-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --color-backdrop: rgba(0, 0, 0, 0.65);
+
+  --color-text-primary: #f4f6f5;
+  --color-text-secondary: #a1aaaf;
+  --color-text-muted: #8b9499;
+
+  --color-danger: #ff6b6b;
+  --color-danger-bg: #2a1516;
+  --color-danger-border: #4a2325;
+}

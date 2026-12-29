@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deny all access by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Single Admin MVP: each authenticated admin can access only their own tree.
+    // Path scoping (`request.auth.uid == adminUid`) prevents cross-account access,
+    // and the group's adminUid field must match the owner of its path.
+    match /users/{adminUid} {
+      allow read, write: if request.auth != null && request.auth.uid == adminUid;
+
+      match /groups/{groupId} {
+        allow read: if request.auth != null
+                    && request.auth.uid == adminUid
+                    && resource.data.adminUid == adminUid;
+        allow create: if request.auth != null
+                      && request.auth.uid == adminUid
+                      && request.resource.data.adminUid == adminUid;
+        allow update: if request.auth != null
+                      && request.auth.uid == adminUid
+                      && resource.data.adminUid == adminUid
+                      && request.resource.data.adminUid == adminUid;
+        allow delete: if request.auth != null
+                      && request.auth.uid == adminUid
+                      && resource.data.adminUid == adminUid;
+
+        // Subcollections live strictly under the authenticated admin's group path.
+        // Do not require the parent group to exist here: initial sync writes the
+        // group document and its subcollection documents in the same batch.
+        match /members/{memberId} {
+          allow read, write: if request.auth != null && request.auth.uid == adminUid;
+        }
+
+        match /expenses/{expenseId} {
+          allow read, write: if request.auth != null && request.auth.uid == adminUid;
+        }
+
+        match /settlements/{settlementId} {
+          allow read, write: if request.auth != null && request.auth.uid == adminUid;
+        }
+      }
+    }
+  }
+}

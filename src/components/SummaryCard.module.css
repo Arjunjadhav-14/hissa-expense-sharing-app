@@ -1,0 +1,96 @@
+.card {
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-brand-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 20px 16px;
+  box-shadow: var(--color-shadow);
+}
+
+.metrics {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.metricLeft {
+  min-width: 0;
+}
+
+.metricRight {
+  min-width: 0;
+  text-align: right;
+}
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.totalAmount,
+.perPersonAmount {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.totalAmount {
+  color: var(--color-text-primary);
+}
+
+.paise {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.perPersonAmount {
+  color: var(--color-brand);
+}
+
+.perPersonPaise {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--color-divider);
+  margin: 16px 0 12px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.changeLink {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-brand-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .totalAmount,
+  .perPersonAmount {
+    font-size: 1.5rem;
+  }
+}
