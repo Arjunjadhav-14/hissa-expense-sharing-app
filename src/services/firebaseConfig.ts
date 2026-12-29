@@ -2,6 +2,13 @@ import { initializeApp, type FirebaseApp, type FirebaseOptions } from 'firebase/
 import { getAuth, type Auth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 
+export const REQUIRED_FIREBASE_ENV_KEYS = [
+  'VITE_FIREBASE_API_KEY',
+  'VITE_FIREBASE_AUTH_DOMAIN',
+  'VITE_FIREBASE_PROJECT_ID',
+  'VITE_FIREBASE_APP_ID',
+] as const;
+
 function readFirebaseOptions(): FirebaseOptions {
   return {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY || undefined,
@@ -14,9 +21,18 @@ function readFirebaseOptions(): FirebaseOptions {
   };
 }
 
-export function isFirebaseConfigured(): boolean {
+export function getMissingFirebaseEnvKeys(): string[] {
   const options = readFirebaseOptions();
-  return Boolean(options.apiKey && options.authDomain && options.projectId && options.appId);
+  const missing: string[] = [];
+  if (!options.apiKey) missing.push('VITE_FIREBASE_API_KEY');
+  if (!options.authDomain) missing.push('VITE_FIREBASE_AUTH_DOMAIN');
+  if (!options.projectId) missing.push('VITE_FIREBASE_PROJECT_ID');
+  if (!options.appId) missing.push('VITE_FIREBASE_APP_ID');
+  return missing;
+}
+
+export function isFirebaseConfigured(): boolean {
+  return getMissingFirebaseEnvKeys().length === 0;
 }
 
 let cachedApp: FirebaseApp | null = null;
@@ -24,9 +40,10 @@ let cachedAuth: Auth | null = null;
 let cachedDb: Firestore | null = null;
 
 export function getFirebaseApp(): FirebaseApp {
-  if (!isFirebaseConfigured()) {
+  const missingKeys = getMissingFirebaseEnvKeys();
+  if (missingKeys.length > 0) {
     throw new Error(
-      'Firebase is not configured. Copy .env.example to .env.local and add your Firebase Web App keys.',
+      `Firebase is not configured. Missing: ${missingKeys.join(', ')}. Configure them in .env.local (local) or GitHub Actions Variables/Secrets (production).`,
     );
   }
   if (!cachedApp) {

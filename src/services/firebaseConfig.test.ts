@@ -15,10 +15,15 @@ describe('firebaseConfig', () => {
     vi.stubEnv('VITE_FIREBASE_MESSAGING_SENDER_ID', '1234567890');
     vi.stubEnv('VITE_FIREBASE_APP_ID', '1:1234567890:web:abcdef123456');
 
-    const { getFirebaseApp, getFirebaseAuth, getFirebaseDb, isFirebaseConfigured } = await import(
-      './firebaseConfig'
-    );
+    const {
+      getFirebaseApp,
+      getFirebaseAuth,
+      getFirebaseDb,
+      getMissingFirebaseEnvKeys,
+      isFirebaseConfigured,
+    } = await import('./firebaseConfig');
 
+    expect(getMissingFirebaseEnvKeys()).toEqual([]);
     expect(isFirebaseConfigured()).toBe(true);
 
     const app1 = getFirebaseApp();
@@ -36,15 +41,23 @@ describe('firebaseConfig', () => {
     expect(db1).toBe(db2);
   });
 
-  it('reports unconfigured when required env vars are missing', async () => {
+  it('reports missing env keys when required env vars are absent', async () => {
     vi.stubEnv('VITE_FIREBASE_API_KEY', '');
     vi.stubEnv('VITE_FIREBASE_AUTH_DOMAIN', '');
     vi.stubEnv('VITE_FIREBASE_PROJECT_ID', '');
     vi.stubEnv('VITE_FIREBASE_APP_ID', '');
 
-    const { getFirebaseApp, isFirebaseConfigured } = await import('./firebaseConfig');
+    const { getFirebaseApp, getMissingFirebaseEnvKeys, isFirebaseConfigured } = await import(
+      './firebaseConfig'
+    );
 
     expect(isFirebaseConfigured()).toBe(false);
-    expect(() => getFirebaseApp()).toThrow(/Firebase is not configured/i);
+    expect(getMissingFirebaseEnvKeys()).toEqual([
+      'VITE_FIREBASE_API_KEY',
+      'VITE_FIREBASE_AUTH_DOMAIN',
+      'VITE_FIREBASE_PROJECT_ID',
+      'VITE_FIREBASE_APP_ID',
+    ]);
+    expect(() => getFirebaseApp()).toThrow(/VITE_FIREBASE_API_KEY/);
   });
 });
